@@ -1,12 +1,14 @@
 ![Ericson Weah, software architect. A 1 Hz sine wave and a 9 Hz sine wave pass through the same eight sample points.](images/sampling.svg)
 
-I’m the **Principal Research Architect** at [First Principle Lab](https://github.com/firstprinciplelab) and the creator of **RawNode**.
+I’m the **Principal Research Architect** at [First Principle Lab](https://github.com/firstprinciplelab).
 
 My background in applied mathematics and chemical engineering shapes how I think about software. When a request takes 200 milliseconds, I want to know **how much of that time it spent waiting**.
 
+I work primarily in **C/C++**, **JavaScript**, and **Go**. I also use PHP, Python, and Rust.
+
 ## From a socket to a framework
 
-I built **RawNode** on the sockets, streams, and events that come with Node.js. You can use the HTTP router on its own or build a full MVC application around that same router. The framework has zero third-party dependencies. Your application can use whatever it needs.
+**RawNode** builds on the sockets, streams, and events that come with Node.js. You can use the HTTP router on its own or build a full MVC application around that same router. The framework has zero third-party dependencies. Your application can use whatever it needs.
 
 [**RawNode Monitor**](https://github.com/ericsonweah/rawnode-monitor/tree/master/package) is a standalone module for metrics, tracing, and health checks. Importing it opens no ports and starts no timers. This [short example](https://github.com/ericsonweah/rawnode-monitor/blob/master/package/examples/basic.mjs) shows how to start the monitor, trace an operation, and shut it down.
 
