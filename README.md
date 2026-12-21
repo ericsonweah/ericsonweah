@@ -6,11 +6,11 @@ My background in applied mathematics and chemical engineering shapes how I think
 
 I work primarily in **C/C++**, **JavaScript**, and **Go**. I also use PHP, Python, and Rust.
 
-## From a socket to a framework
+## Where did the other 188 milliseconds go?
 
-**RawNode** builds on the sockets, streams, and events that come with Node.js. You can use the HTTP router on its own or build a full MVC application around that same router. The framework has zero third-party dependencies. Your application can use whatever it needs.
+Suppose a request takes 200 ms, but its handler runs for only 12 ms. Did the request spend the other 188 ms in a queue?
 
-[**RawNode Monitor**](https://github.com/ericsonweah/rawnode-monitor/tree/master/package) is a standalone module for metrics, tracing, and health checks. Importing it opens no ports and starts no timers. This [short example](https://github.com/ericsonweah/rawnode-monitor/blob/master/package/examples/basic.mjs) shows how to start the monitor, trace an operation, and shut it down.
+I’d measure the time from when the request enters the queue to when a worker picks it up. If it waits 40 ms and then spends 12 ms in the handler, **I still have 148 ms to explain.**
 
 ## What can a monitor miss?
 
