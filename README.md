@@ -1,75 +1,46 @@
-# Hi there 👋
+![Ericson Weah, software architect. A 1 Hz sine wave and a 9 Hz sine wave pass through the same eight sample points.](images/sampling.svg)
 
+I’m the **Founder & Principal Research Architect** at [First Principle Lab](https://github.com/firstprinciplelab) and the creator of **RawNode**.
 
+My background in applied mathematics and chemical engineering shapes how I think about software. When a request takes 200 milliseconds, I want to know **how much of that time it spent waiting**.
 
-<p align="center">
-  <img src="images/welcome.svg" alt="Sublime's custom image" oncontextmenu="return false;"/>
-</p>
+## From a socket to a framework
 
-# currently 
+I built **RawNode** on the sockets, streams, and events that come with Node.js. You can use the HTTP router on its own or build a full MVC application around that same router. The framework has zero third-party dependencies. Your application can use whatever it needs.
 
-- 🔭 I’m currently writing a database framework in Javascript.
-- 🌱 I’m currently learning writing professional and business documents.
-- 🌱 I’m currently improving and digging deeper into Javascript and PHP as deep as I can. And I am loving it so far.
-- 👯 I’m looking to collaborate on a big open source project.
-- 🤔 I’m looking for help with learning Arabic.
-- 💬 Ask me about building an MVC framework with raw nodejs.
-- 📫 How to reach me: ericson.weah@ericsonweah.com.
-- 😄 Pronouns: Éricson Wêah.
-- ⚡ Fun fact: I know English, French, Spanish, Krahn, and conversational Portuguese.
+[**RawNode Monitor**](https://github.com/ericsonweah/rawnode-monitor/tree/master/package) is a standalone module for metrics, tracing, and health checks. Importing it opens no ports and starts no timers. This [short example](https://github.com/ericsonweah/rawnode-monitor/blob/master/package/examples/basic.mjs) shows how to start the monitor, trace an operation, and shut it down.
 
+## What can a monitor miss?
 
+Look at the banner. The amber wave completes **one cycle** in a second. The turquoise wave completes **nine**. If your monitor records only the eight white dots, can you tell which wave it measured?
 
-<p align="center">
-  <img src="images/me.png" alt="Sublime's custom image" oncontextmenu="return false;"/>
-</p>
+<details>
+<summary><strong>Test it in Node.js or your browser console</strong></summary>
 
-# About
-I am a self-taught full-stack software engineer specializing primary in Javascript and PHP with an emphasis on NodeJs, Laravel, WordPress, MySQL, and MongoDB. I specialize in the web, specifically in engineering fast and scalable network applications, e-commerce systems, blogs, social media systems, normal websites, APIs, eventory management systems, CMS, and Unix Systems (Linux). <br />
-I know French, Spanish, Krahn, and Some Portuguese (conversational Portuguese only). <br />
+Sample both waves for one second, starting at time zero. Allow a small tolerance for rounding.
 
-# My Info
-WEBSITE|DEV|NPM|GITHUB|GITLAB|BLOG|LINKEDIN|FACEBOOK|TWITTER|INSTAGRAM|PINTEREST|
---- | --- | --- | --- | --- | --- | --- |--- |--- |---- |---- |
-[Website](https://www.ericsonsweah.com/dashboard)|[Dev Portfolio](https://ericonsweah.dev/)|[NPM](https://www.npmjs.com/org/mongodb-model)|[Github](https://github.com/ericsonweah)|[Gitlab](https://gitlab.com/ericsonweah)|[Blog](https://www.eweah.com)|[LinkedIn](https://www.linkedin.com/in/ericson-weah-b03600210)|[Facebook](https://www.facebook.com/Eric.S.Weah)|[Twitter](https://twitter.com/EricsonWeah1)|[Instagram](https://www.instagram.com/ericsonweah/)|[Pinterest](https://www.pinterest.com/ericson0669/)|
+```js
+function sameReadings(rate) {
+  for (let i = 0; i < rate; i++) {
+    const x = 2 * Math.PI * i / rate
+    const gap = Math.sin(x) - Math.sin(9 * x)
+    if (Math.abs(gap) > 1e-12) return false
+  }
+  return true
+}
 
-# Content
-<!-- Makes a bullet point list -->
+console.log(sameReadings(8))   // true
+console.log(sameReadings(20))  // false
+```
 
-### More Repositories
-NAME|GITUB|NPM|WEBSITE
---- | --- | --- | --- |
-Mongodb Model|[Github](https://github.com/mongodb-model)|[NPM](https://www.npmjs.com/org/mongodb-model)|[mongodb-model](https://www.mongodb-model.com)|
-Ongojs|[Github](https://github.com/ongojs)|[NPM](https://www.npmjs.com/org/ongojs)|[ongojs](http://ongojs.com)|
+At eight samples per second, the faster wave completes exactly one extra cycle between readings. Every sample matches. This is **aliasing**. At twenty samples per second, the two signals are easy to distinguish.
 
-### Some Personal Projects
-DEV PROFILES |CURRENT PROJECTS|TEMPORALY PAUSED PROJECTS | PAST PROJECTS|
---- | --- |----| ----|
-[npm](https://www.npmjs.com/~eweah)  |  [City Creeks](https://www.citycreeks.com)  | [Afros In Tech](https://afrosintech.com/) | [Ericson Weah](https://www.ericsonsweah.com/dashboard)|
-[Github: Afros In Tech](https://github.com/afrosintech)| [MongoDB Model: A MongoDB Framework ](https://www.mongodb-model.com) |[Pros Afros In Tech](https://pros.afrosintech.com) | [Wonderful Pizza CLI](https://wonderful-pizza.com/menu)|
-[GitLab: Afros In Tech](https://gitlab.com/afrosintech)| [Ongojs: A NodeJs MVC Framework](http://ongojs.com/)|[Afro In Tech Blog](http://afrosintech.org)|[Wonderful Pizza](https://wonderful-pizza.com/menu)|
-[npm: Afros In Tech](https://www.npmjs.com/~afrosintech)| [Raw NodeJs Blog](https://rawnodejs.com/) | -------------------------- |--------------|
+</details>
 
+In [the lab’s queue experiment](https://github.com/firstprinciplelab/.github/blob/main/profile/notes/the-hidden-queue.md), two workloads average 80 jobs per second. One never builds a queue. The other leaves **1,200 jobs waiting** at its peak.
 
+---
 
+I speak English, French, Spanish, and Krahn. My Portuguese is conversational.
 
-
-
-
-
-
-
-# Come, let us work together, I think we will make a great team!
-
-<p align="center">
-  <img src="images/come-in-please.png" alt="Sublime's custom image" oncontextmenu="return false;"/>
-</p>
-
-
-
-
-   
- 
-
-
-
+[**Ericson Weah Dev**](https://ericsonweah.dev/) · [Get in touch](https://ericsonweah.dev/contact)
