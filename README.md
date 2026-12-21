@@ -2,24 +2,34 @@
 
 I’m the **Principal Research Architect** at [First Principle Lab](https://github.com/firstprinciplelab).
 
-My background in applied mathematics and chemical engineering shapes how I think about software. When a request takes 200 milliseconds, I want to know **how much of that time it spent waiting**.
+> **Research from first principles. Engineer for the real world.**
+
+I studied applied mathematics and chemical engineering. When a model predicts a limit, I want to know whether that limit comes from the system or from an assumption I made. I bring that same question to software.
 
 I work primarily in **C/C++**, **JavaScript**, and **Go**. I also use PHP, Python, and Rust.
 
-## Where did the other 188 milliseconds go?
+## Which limits belong to the language?
 
-Suppose a request takes 200 ms, but its handler runs for only 12 ms. Did the request spend the other 188 ms in a queue?
+I’m building a publishing system in native C++ to explore how much of the complexity of web development comes from the language itself and how much comes from the tools around it.
 
-I’d measure the time from when the request enters the queue to when a worker picks it up. If it waits 40 ms and then spends 12 ms in the handler, **I still have 148 ms to explain.**
+Can an editor compare two versions of an article and restore an earlier draft as easily as they can in WordPress?
 
-## What can a monitor miss?
+Now suppose a developer wants to compare those same versions from the command line. Can they reuse the comparison code without installing the entire web framework?
 
-Look at the banner. The amber wave completes **one cycle** in a second. The turquoise wave completes **nine**. If your monitor records only the eight white dots, can you tell which wave it measured?
+I build frameworks with **zero third-party dependencies**. I take on that constraint so developers can choose what belongs in their own applications.
+
+## Could another team carry it forward without me?
+
+Give them the source code, the data, and the documentation. Ask them to change how revisions are stored, rebuild the application, and run it on infrastructure they choose.
+
+**If they still need me, what did I leave out?**
 
 <details>
-<summary><strong>Test it in Node.js or your browser console</strong></summary>
+<summary><strong>Behind the banner · Can you tell these two waves apart?</strong></summary>
 
-Sample both waves for one second, starting at time zero. Allow a small tolerance for rounding.
+The amber wave completes one cycle per second. The turquoise wave completes nine. Both pass through all eight white dots.
+
+Run this in Node.js or a browser console. It compares one second of readings, allowing for rounding.
 
 ```js
 function sameReadings(rate) {
@@ -35,11 +45,9 @@ console.log(sameReadings(8))   // true
 console.log(sameReadings(20))  // false
 ```
 
-At eight samples per second, the faster wave completes exactly one extra cycle between readings. Every sample matches. This is **aliasing**. At twenty samples per second, the two signals are easy to distinguish.
+At eight samples per second, the faster wave completes exactly one extra cycle between readings. The samples match. This is **aliasing**. At twenty samples per second, the two signals are easy to distinguish.
 
 </details>
-
-In [the lab’s queue experiment](https://github.com/firstprinciplelab/.github/blob/main/profile/notes/the-hidden-queue.md), two workloads average 80 jobs per second. One never builds a queue. The other leaves **1,200 jobs waiting** at its peak.
 
 ---
 
