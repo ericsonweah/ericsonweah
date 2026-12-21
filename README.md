@@ -1,6 +1,6 @@
 ![Ericson Weah, software architect. A 1 Hz sine wave and a 9 Hz sine wave pass through the same eight sample points.](images/sampling.svg)
 
-I’m the **Founder & Principal Research Architect** at [First Principle Lab](https://github.com/firstprinciplelab) and the creator of **RawNode**.
+I’m the **Principal Research Architect** at [First Principle Lab](https://github.com/firstprinciplelab) and the creator of **RawNode**.
 
 My background in applied mathematics and chemical engineering shapes how I think about software. When a request takes 200 milliseconds, I want to know **how much of that time it spent waiting**.
 
